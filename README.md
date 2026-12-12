@@ -1,6 +1,4 @@
-Para facilitar no celular sem precisar arrastar a seleção, você tem duas formas práticas:
- * Pelo arquivo gerado anteriormente (README_bruto.txt): Ao abrir o arquivo README_bruto.txt, toque no ícone de copiar (duas folhinhas no topo da tela) ou no menu de três pontinhos > Copiar tudo.
- * Direto aqui na conversa: Abaixo está o código completo dentro de um bloco único. Basta tocar no botão Copiar (ícone de duas folhas) no canto superior direito da caixa abaixo para copiar todo o texto de uma só vez:
+
 <!-- BANNER FUTURISTA ANIMADO -->
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=26&duration=3000&pause=1000&color=00F0FF&center=true&vCenter=true&multiline=true&repeat=true&width=900&height=110&lines=AWS+HOSPITAL+RESILIENCE+%7C+CYBER+COMMAND;DEFESA+EM+PROFUNDIDADE+%26+RESPOSTA+A+RANSOMWARE" alt="Banner Futurista" />
