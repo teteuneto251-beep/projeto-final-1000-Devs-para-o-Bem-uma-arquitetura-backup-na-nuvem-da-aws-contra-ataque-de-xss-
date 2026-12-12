@@ -30,46 +30,6 @@
 
 ---
 
-## 🛰️ 02. TOPOLOGIA DA ARQUITETURA (AWS HOSPITAL RESILIENCE)
-
-```mermaid
-flowchart LR
-    subgraph EDGE["🌐 CAMADA 1: BORDA & DEFESA"]
-        U((Pacientes / Rede)) --> R53[Amazon Route 53]
-        R53 --> CF[Amazon CloudFront]
-        CF --> WAF[AWS WAF<br/>XSS & SQLi Block]
-        WAF --> SH[AWS Shield<br/>Anti-DDoS]
-    end
-
-    subgraph APP["⚙️ CAMADA 2: APLICAÇÃO & ZERO TRUST"]
-        SH --> APIGW[Amazon API Gateway]
-        COG[Amazon Cognito<br/>MFA Obrigatório] <--> APIGW
-        APIGW --> LMB[AWS Lambda<br/>VPC Privada + IAM]
-    end
-
-    subgraph DATA_AI["🧠 CAMADA 3: DADOS & IA CLÍNICA"]
-        LMB --> S3[(Amazon S3<br/>Prontuários PDF)]
-        LMB --> DDB[(Amazon DynamoDB<br/>Agendas JSON)]
-        S3 --> TXT[Amazon Textract<br/>OCR Médico]
-        TXT --> BED[Amazon Bedrock<br/>Classificação IA]
-        BED --> DDB
-    end
-
-    subgraph SEC["🛡️ CAMADA 4: SOC & TELEMETRIA"]
-        GD[Amazon GuardDuty]
-        CW[Amazon CloudWatch]
-        CT[AWS CloudTrail]
-        KMS[AWS KMS<br/>Criptografia]
-    end
-
-    subgraph VAULT["🔒 CAMADA 5: COFRE IMUTÁVEL (WORM)"]
-        DDB & S3 --> BKP[AWS Backup]
-        BKP --> VL[Vault Lock + S3 Object Lock<br/>Modo Compliance]
-        VL --> GL[S3 Glacier<br/>Cross-Account / Cross-Region]
-    end
-
-    APP -.-> SEC
-    DATA_AI -.-> SEC
 
 📸 Evidências Visuais do Sistema
 > Nota: Salve as capturas de tela na pasta docs/images/ do repositório para renderização automática.
