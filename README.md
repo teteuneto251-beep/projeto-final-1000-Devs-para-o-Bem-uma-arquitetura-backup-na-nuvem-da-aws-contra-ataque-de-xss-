@@ -1,269 +1,158 @@
-🛡️ AWS Hospital Resilience — Resposta a Ransomware e Continuidade Operacional em Saúde
-   
-Projeto Final — Tema 03: Resposta a Ransomware e Continuidade do Agendamento de Exames
-Instituição Simulada: Saúde Vida Diagnósticos (Sistema AgendMed Pro)
-Programa: Bootcamp de Cybersecurity — SoulCode, Johnson & Johnson e Hospital Israelita Albert Einstein (Turma Aceleração Cybersecurity — 2026)
+Para facilitar no celular sem precisar arrastar a seleção, você tem duas formas práticas:
+ * Pelo arquivo gerado anteriormente (README_bruto.txt): Ao abrir o arquivo README_bruto.txt, toque no ícone de copiar (duas folhinhas no topo da tela) ou no menu de três pontinhos > Copiar tudo.
+ * Direto aqui na conversa: Abaixo está o código completo dentro de um bloco único. Basta tocar no botão Copiar (ícone de duas folhas) no canto superior direito da caixa abaixo para copiar todo o texto de uma só vez:
+<!-- BANNER FUTURISTA ANIMADO -->
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=26&duration=3000&pause=1000&color=00F0FF&center=true&vCenter=true&multiline=true&repeat=true&width=900&height=110&lines=AWS+HOSPITAL+RESILIENCE+%7C+CYBER+COMMAND;DEFESA+EM+PROFUNDIDADE+%26+RESPOSTA+A+RANSOMWARE" alt="Banner Futurista" />
+</p>
 
-📑 Sumário
-Visão Geral e Contexto do Cenário
-Links Rápidos, Vídeo e Demonstração Prática
-Arquitetura AWS Hospital Resilience (5 Camadas)
-Análise de Riscos e Ativos Críticos
-Plano de Resposta a Incidentes (PRI) e Continuidade (PCN)
-Metas de Recuperação (RTO / RPO) e Ondas de Retomada
-Exercício de Mesa (Tabletop Exercise — 4 Rodadas)
-Evidências Visuais e Roteiro da Simulação
-Portas de Rede Críticas e Mitigações
-Conformidade Regulatória (LGPD & ANPD) e Normas
-Equipe e Distribuição de Papéis
-Estrutura Sugerida do Repositório
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUS-OPERACIONAL_%2F_BLINDADO-00FF88?style=for-the-badge&logo=statuspage&logoColor=black" />
+  <img src="https://img.shields.io/badge/CLOUD-AWS_SERVERLESS_(us--east--1)-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" />
+  <img src="https://img.shields.io/badge/SECURITY-ZERO_TRUST_%7C_WORM_LOCK-00F0FF?style=for-the-badge&logo=shield&logoColor=black" />
+  <img src="https://img.shields.io/badge/COMPLIANCE-LGPD_%7C_NIST_800--61_%7C_ISO_22301-8A2BE2?style=for-the-badge&logo=securityscorecard&logoColor=white" />
+</p>
 
-🏥 Visão Geral e Contexto do Cenário
-A Saúde Vida Diagnósticos é uma rede fictícia de centros médicos com cerca de 1.800 atendimentos diários, atuando em exames de imagem, acompanhamento oncológico e análises clínicas urgentes. O sistema central AgendMed Pro gerencia agendamentos, triagem de prioridades, confirmação de preparos e integração com RIS e PACS.
-O Incidente Simulado ($T_0 = 08\text{h}00$)
-Falha Crítica: Às 08h00 de uma segunda-feira, recepção e central de atendimento reportam paralisação total do sistema com exibição de Erro 503.
-Criptografia e Resgate: Arquivos aparecem renomeados com extensão .locked e uma nota exige pagamento de 15,00 BTC (Identificador: SAUDEVIDA-0800).
-Impacto Clínico Imediato: 40 pacientes prioritários (exames oncológicos e pré-operatórios) aguardam atendimento imediato, enquanto há suspeita de comprometimento do Active Directory (AD) e do console local de backups.
-Premissas da Solução
-Modelo 100% Serverless (AWS us-east-1): Elimina instâncias EC2, reduzindo a superfície de ataque de sistema operacional e garantindo escalabilidade automática.
-Zero Trust & Defesa em Profundidade: Nenhuma confiança implícita no domínio local comprometido. Identidades reconstruídas via Amazon Cognito (MFA) e IAM com menor privilégio.
-Imutabilidade WORM & Isolamento Cross-Account: Backups protegidos por AWS Backup Vault Lock e S3 Object Lock replicados em conta e região isoladas, garantindo R$ 0,00 pago em resgate.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
+</p>
 
-🔗 Links Rápidos, Vídeo e Demonstração Prática
-Recurso
-Acesso Direto
-Descrição
-🎥 Vídeo de Demonstração (YouTube)
-Assistir Demonstração Prática
-Fluxo completo: operação normal, ataque XSS em cabeçalho User-Agent, bloqueio HTTP 403 pelo AWS WAF, tela de Ransomware (HTTP 503) e recuperação via AWS Backup.
-🌐 Portal Simulado (Protótipo Web)
-Acessar Saúde Vida Diagnósticos
-Protótipo interativo demonstrando a transição de estados do portal do paciente.
-📊 Apresentação em Slides (Canva)
-Visualizar Apresentação
-Deck oficial apresentado no Bootcamp de Cybersecurity.
+> **`[SYSTEM TELEMETRY // SAÚDE VIDA DIAGNÓSTICOS - AGENDMED PRO]`**
+> Arquitetura de missão crítica **100% Serverless** projetada para contenção imediata de vetores de borda (**XSS / SQLi**) e recuperação imutável contra **Ransomware** com **RPO ≤ 2h**, **RTO ≤ 2h15** e **Custo de Resgate = R$ 0,00**.
 
+---
 
-☁️ Arquitetura AWS Hospital Resilience (5 Camadas)
-Nota: Adicione a imagem do diagrama da arquitetura em docs/images/arquitetura-aws-hospital-resilience.png para exibição automática abaixo.
+## ⚡ 01. ACESSO RÁPIDO AOS AMBIENTES & SIMULAÇÕES
 
-A arquitetura conecta o ambiente hospitalar físico de forma criptografada (VPN / AWS Direct Connect) a uma VPC Privada na AWS, dividida em cinco camadas interdependentes e um fluxo contínuo de Recuperação de Desastres:
-1. Camada de Entrada, Borda e Proteção Web
-Amazon Route 53: Gerenciamento de DNS com alta disponibilidade e roteamento seguro.
-Amazon CloudFront: CDN global que reduz latência no acesso a exames e laudos digitais.
-AWS WAF: Inspeção de tráfego HTTP/HTTPS na borda. Regras gerenciadas (CrossSiteScripting_HEADER e proteção contra SQL Injection) bloqueiam injeções maliciosas em cabeçalhos (como User-Agent) com retorno imediato HTTP 403 Forbidden.
-AWS Shield: Mitigação automática e contínua contra ataques DDoS nas camadas de rede e transporte.
-2. Camada de Aplicação, Identidade e Isolamento
-Amazon API Gateway: Porta de entrada gerenciada para comunicação entre frontend e microsserviços.
-AWS Lambda: Motor serverless que orquestra agendamentos e regras de negócio sem servidores dedicados.
-Amazon Cognito (MFA): Autenticação multifator de pacientes e colaboradores totalmente independente do Active Directory comprometido.
-IAM Roles & VPC Privada: Aplicação rigorosa do princípio do menor privilégio e isolamento de rede.
-3. Camada de Dados e Inteligência Artificial (Automação Clínica)
-Amazon S3: Armazenamento durável de prontuários e pedidos médicos digitalizados (PDF).
-Amazon Textract: Extração óptica automatizada (OCR) de texto e campos estruturados dos documentos médicos.
-Amazon Bedrock: IA generativa para classificação, organização e validação documental (sem decisão clínica autônoma).
-Amazon DynamoDB: Banco de dados NoSQL de baixa latência para registros estruturados de exames e agendas em JSON.
-4. Camada de Segurança, Auditoria e Monitoramento Contínuo
-Amazon GuardDuty: Detecção inteligente de ameaças e comportamentos anômalos em tempo real.
-Amazon CloudWatch: Observabilidade centralizada de métricas, logs e alertas operacionais.
-AWS CloudTrail: Trilha de auditoria imutável de chamadas de API e alterações administrativas para análise forense.
-AWS KMS: Gestão e rotação de chaves criptográficas para dados em trânsito e em repouso.
-5. Camada de Backup Imutável e Isolamento Cross-Account
-AWS Backup: Orquestração centralizada das políticas de cópia do DynamoDB e S3 (pontos a cada 2 horas).
-Backup Vault Lock & S3 Object Lock: Modelo WORM (Write Once, Read Many) em modo Compliance — impede alteração ou exclusão mesmo pelo usuário root ou administradores comprometidos.
-Amazon S3 Glacier: Arquivamento de longo prazo para retenção histórica e conformidade legal.
-Cross-Account & Cross-Region: Replicação automática para conta AWS isolada (lógica air-gapped) e outra região geográfica.
+| Módulo / Artefato | Canal de Acesso | Descrição Operacional |
+| :--- | :--- | :--- |
+| 🎥 **Simulação Prática (Vídeo)** | [Assistir no YouTube Shorts](https://youtube.com/shorts/I_ovbd_9rY) | Fluxo completo: Ataque XSS → Bloqueio WAF (403) → Ransomware (503) → Recovery WORM |
+| 🌐 **Protótipo Interativo (Web)** | [Acessar Hospital Aurora](https://hospital-aurora-daboasaude.netlify.app/) | Simulador de transição de estados (`Normal` → `Sob Ataque` → `Restaurado`) |
+| 📊 **Deck Executivo (Slides)** | [Visualizar no Canva](https://canva.link/02r07eltvi0afa3) | Apresentação tática do Bootcamp Cybersecurity (SoulCode + J&J + Albert Einstein) |
 
-📊 Análise de Riscos e Ativos Críticos
-Matriz de Priorização de Riscos (PI, escala de 1 a 5)
-ID
-Risco Identificado
-Prob. (P)
-Imp. (I)
-Score (PI)
-Severidade
-Controle Proposto
-R01
-Paralisação do agendamento prioritário
-5
-5
-25
-🔴 Crítico
-Contingência manual em até 30 min; triagem clínica (Grupo A/B) e encaminhamento seguro.
-R02
-Propagação e abuso de credenciais
-4
-5
-20
-🔴 Crítico
-Isolamento EDR, bloqueio de SMB/RDP/WinRM, isolamento do AD e reconstrução via Cognito/IAM.
-R03
-Cópias ou chaves de backup comprometidas
-5
-4
-20
-🔴 Crítico
-AWS Backup Vault Lock, S3 Object Lock (WORM), conta segregada e chaves KMS protegidas.
-R04
-Reinfecção ou restauração inconsistente
-5
-3
-15
-🟠 Alto
-Reconstrução em Clean Room, varredura YARA/SHA-256, correção do vetor e Smoke Tests.
-R05
-Possível exposição de dados pessoais de saúde
-5
-3
-15
-🟠 Alto
-Preservação forense, análise de exfiltração e avaliação regulatória (LGPD/ANPD).
+---
 
+## 🛰️ 02. TOPOLOGIA DA ARQUITETURA (AWS HOSPITAL RESILIENCE)
 
-🚨 Plano de Resposta a Incidentes (PRI) e Continuidade (PCN)
-1. Contenção Imediata e Identidade
-Isolamento de Rede: Contenção imediata via EDR e desconexão de VLANs afetadas. Bloqueio emergencial de tráfego leste-oeste nas portas SMB (445), RDP (3389) e WinRM (5985/5986).
-Comunicação Out-of-Band: Acionamento da Sala de Crise (SEV-1) via telefonia, rádio e mensageria isolada, sem depender do e-mail ou AD corporativo.
-Tratamento do Active Directory: O domínio comprometido permanece isolado. Caso seja recuperado futuramente, exige duplo reset da conta krbtgt (intervalo padrão de 10h) seguindo diretrizes Microsoft. Na retomada prioritária em nuvem, nenhuma confiança é transferida do AD local.
-2. Preservação Forense e Cadeia de Custódia
-Coleta de dump de memória RAM (antes de desligamentos), imagens de disco, logs de EDR, Sysmon, firewall/proxy e trilhas do CloudTrail, GuardDuty e CloudWatch.
-Registro formal contendo: identificador único, ativo de origem, data/hora com fuso, responsável, ferramenta, hash SHA-256 e histórico de custódia.
-3. Contingência Manual e Reconciliação Idempotente
-Ativação em até 30 minutos (08h30): Uso do Kit de Contingência Offline (formulários pré-numerados e planilha em estação limpa).
-Triagem Clínica:
-Grupo A (Prioritário): Pacientes oncológicos, pré-operatórios e urgências (atendimento imediato).
-Grupo B (Eletivo): Exames de rotina sujeitos a reagendamento seguro.
-Reconciliação Pós-Retomada: Dupla conferência dos registros gerados entre 06h00 e 08h00 (janela do RPO) e durante a contingência manual, utilizando importação idempotente (chave composta por atendimento + procedimento) para evitar duplicidades.
+```mermaid
+flowchart LR
+    subgraph EDGE["🌐 CAMADA 1: BORDA & DEFESA"]
+        U((Pacientes / Rede)) --> R53[Amazon Route 53]
+        R53 --> CF[Amazon CloudFront]
+        CF --> WAF[AWS WAF<br/>XSS & SQLi Block]
+        WAF --> SH[AWS Shield<br/>Anti-DDoS]
+    end
 
-⏱️ Metas de Recuperação (RTO / RPO) e Ondas de Retomada
-Contagem iniciada a partir do marco zero da falha ($T_0 = 08\text{h}00$):
-Etapa / Onda
-Meta a partir de T0
-Marco Simulado
-Escopo e Condição de Aceite
-Contingência Manual
-Até 30 min
-08h30
-Triagem clínica acionada, kit disponível e agenda manual única ativa.
-Onda 1 — Identidade e Rede
-Até 1h30
-09h30
-Cognito (MFA), IAM, VPC privada, AWS WAF e monitoramento verificados.
-Onda 2 — Agenda Prioritária
-RTO: Até 2h15
-10h15
-Restauração do DynamoDB/S3, Smoke Tests aprovados e aceite técnico-clínico.
-Onda 3 — Integrações Clínicas
-RTO: Até 12h
-20h00 (projeção)
-Integração com PACS, RIS e prontuário eletrônico validada.
-Onda 4 — Retaguarda
-RTO: Até 24h
-08h00 D+1 (projeção)
-Faturamento, relatórios gerenciais e canais não prioritários restabelecidos.
-Ponto de Recuperação
-RPO: Até 2h
-Dados até 06h00
-Cópias íntegras e imutáveis verificadas no cofre segregado AWS.
+    subgraph APP["⚙️ CAMADA 2: APLICAÇÃO & ZERO TRUST"]
+        SH --> APIGW[Amazon API Gateway]
+        COG[Amazon Cognito<br/>MFA Obrigatório] <--> APIGW
+        APIGW --> LMB[AWS Lambda<br/>VPC Privada + IAM]
+    end
 
+    subgraph DATA_AI["🧠 CAMADA 3: DADOS & IA CLÍNICA"]
+        LMB --> S3[(Amazon S3<br/>Prontuários PDF)]
+        LMB --> DDB[(Amazon DynamoDB<br/>Agendas JSON)]
+        S3 --> TXT[Amazon Textract<br/>OCR Médico]
+        TXT --> BED[Amazon Bedrock<br/>Classificação IA]
+        BED --> DDB
+    end
 
-🎲 Exercício de Mesa (Tabletop Exercise — 4 Rodadas)
-Simulação tática de 90 minutos conduzida pela equipe para validar tomada de decisão sob pressão:
-Rodada 1 — Detecção (08h00 – 08h20): Recepção reporta tela de bloqueio e extensão .locked. Declaração de crise SEV-1, acionamento do SOC/CSIRT fora do AD e isolamento imediato dos hosts afetados.
-Rodada 2 — Aumento de Impacto (08h20 – 08h40): Tentativa de propagação lateral e 40 pacientes prioritários na fila. Bloqueio de portas SMB/RDP/WinRM, suspensão de VPNs e ativação da contingência manual às 08h30.
-Rodada 3 — Suspeita de Backup Comprometido (08h40 – 09h15): Console local apresenta índices corrompidos. Equipe isola o ambiente local, acessa a conta AWS segregada e valida as cópias imutáveis (WORM) de 06h00 via hashes SHA-256.
-Rodada 4 — Retomada Controlada (09h15 – 10h15): Pressão para religar servidores antigos é recusada. Reimplantação serverless em Clean Room AWS, validação do Cognito/IAM (Onda 1 às 09h30) e liberação da agenda prioritária após aceite técnico e clínico (Onda 2 às 10h15).
+    subgraph SEC["🛡️ CAMADA 4: SOC & TELEMETRIA"]
+        GD[Amazon GuardDuty]
+        CW[Amazon CloudWatch]
+        CT[AWS CloudTrail]
+        KMS[AWS KMS<br/>Criptografia]
+    end
 
-📸 Evidências Visuais e Roteiro da Simulação
-Nota: Salve as capturas de tela da demonstração na pasta docs/images/ para visualização no GitHub.
-Estado 1: Operação Normal & Ataque XSS
-Estado 2: Bloqueio WAF (HTTP 403)
-Estado 3: Incidente Ransomware (HTTP 503)
+    subgraph VAULT["🔒 CAMADA 5: COFRE IMUTÁVEL (WORM)"]
+        DDB & S3 --> BKP[AWS Backup]
+        BKP --> VL[Vault Lock + S3 Object Lock<br/>Modo Compliance]
+        VL --> GL[S3 Glacier<br/>Cross-Account / Cross-Region]
+    end
 
+    APP -.-> SEC
+    DATA_AI -.-> SEC
 
+📸 Evidências Visuais do Sistema
+> Nota: Salve as capturas de tela na pasta docs/images/ do repositório para renderização automática.
+> 
+| Diagrama de Arquitetura AWS | Portal Operacional (Íntegro) | Cenário Ransomware (Erro 503) |
+|---|---|---|
+|  |  |  |
+🛡️ 03. CAMADAS DE DEFESA EM PROFUNDIDADE
+🔹 Camada 1 — Entrada, Borda e Filtragem Ativa
+ * Amazon Route 53 & CloudFront: Roteamento DNS resiliente e entrega de conteúdo em baixa latência.
+ * AWS WAF (CrossSiteScripting_HEADER): Inspeção profunda de cabeçalhos HTTP (como User-Agent) e payloads, neutralizando injeções de XSS e SQL Injection na borda com retorno imediato HTTP 403 Forbidden.
+ * AWS Shield: Mitigação automática e contínua contra ataques DDoS nas camadas 3, 4 e 7.
+🔹 Camada 2 — Aplicação Serverless & Identidade Independente
+ * Amazon API Gateway & AWS Lambda: Execução 100% serverless (zero instâncias EC2), eliminando superfície de ataque de sistema operacional e escalando sob demanda dentro de uma VPC Privada.
+ * Amazon Cognito (MFA) & IAM Roles: Autenticação multifator totalmente segregada do Active Directory (AD) local, aplicando o Princípio do Menor Privilégio.
+🔹 Camada 3 — Automação Documental com Inteligência Artificial
+ * Amazon S3 + Amazon Textract: Ingestão de pedidos médicos e prontuários em PDF com extração óptica automatizada (OCR).
+ * Amazon Bedrock + Amazon DynamoDB: Classificação inteligente das informações clínicas e persistência NoSQL em JSON de altíssima disponibilidade (sem decisão clínica autônoma).
+🔹 Camada 4 — Observabilidade, Auditoria & Criptografia
+ * Amazon GuardDuty: Detecção inteligente de anomalias e ameaças em tempo real.
+ * Amazon CloudWatch & AWS CloudTrail: Telemetria operacional e trilha de auditoria forense imutável de todas as chamadas de API.
+ * AWS KMS: Gestão centralizada e rotação automática de chaves criptográficas em trânsito e em repouso.
+🔹 Camada 5 — Cofre Imutável WORM & Isolamento Cross-Account
+ * AWS Backup + Vault Lock + S3 Object Lock: Retenção imutável WORM (Write Once, Read Many) em modo Compliance — impede alteração ou exclusão até mesmo pelo usuário root ou administradores comprometidos.
+ * Cross-Account & Cross-Region + S3 Glacier: Replicação lógica isolada em conta secundária offline e outra região geográfica.
+🎯 04. MÉTRICAS DE CONTINUIDADE & ONDAS DE RETOMADA (T0 = 08h00)
+[08h00 T0] Incident Detected (SEV-1) ──► [08h30] Manual Contingency Active (30 min)
+                                              │
+[06h00 RPO] Clean Immutable Snapshot ─────────┼──► [09h30] Wave 1: Identity & Network
+                                              │
+                                              └──► [10h15] Wave 2: Priority Agenda (RTO 2h15)
 
-Portal operando normalmente e tentativa de injeção XSS via cabeçalho User-Agent.
-AWS WAF intercepta o payload malicioso na borda e retorna HTTP 403 Forbidden.
-Simulação do bloqueio local (SAUDEVIDA-0800) mitigado sem pagamento via AWS Backup.
+| Onda / Fase | Escopo Operacional | Meta desde T0 | Marco Simulado | Critério de Aceite |
+|---|---|---|---|---|
+| Contingência Manual | Triagem clínica (Grupo A: Oncologia/Urgência; Grupo B: Eletivos) + Kit Offline | ≤ 30 min | 08h30 | Triagem ativa, formulários pré-numerados e agenda única |
+| Onda 1 — Core & IAM | Cognito MFA, IAM Roles, VPC Privada, DNS/DHCP e monitoramento | ≤ 1h30 | 09h30 | Domínio antigo isolado, credenciais rotacionadas e logs ativos |
+| Onda 2 — Agenda Crítica | Reimplantação Serverless do AgendMed Pro e consulta prioritária de laudos | ≤ 2h15 (RTO) | 10h15 | Smoke tests aprovados + Parecer CSIRT e Direção Clínica |
+| Onda 3 — Clínico | Integração segura com PACS, RIS e Prontuário Eletrônico | ≤ 12h | 20h00 | Integridade dos equipamentos e canais criptografados validados |
+| Onda 4 — Retaguarda | Faturamento, relatórios administrativos e módulos não prioritários | ≤ 24h | 08h00 (D+1) | Reconciliação idempotente concluída sem duplicidades |
+| Ponto de Recuperação | Cópias íntegras de DynamoDB e S3 no cofre segregado | ≤ 2h (RPO) | 06h00 | Validação criptográfica SHA-256 e varredura YARA no Clean Room |
+🚨 05. MATRIZ DE RISCOS & CONTROLE DE PORTAS DE REDE
+Matriz de Priorização (Probabilidade × Impacto)
+| ID | Vetor de Risco | P | I | Score | Severidade | Contramedida Arquitetural |
+|---|---|---|---|---|---|---|
+| R01 | Paralisação do agendamento prioritário | 5 | 5 | 25 | 🔴 CRÍTICO | Contingência manual em 30 min + Triagem clínica Grupo A/B |
+| R02 | Propagação lateral e abuso de credenciais | 4 | 5 | 20 | 🔴 CRÍTICO | Isolamento EDR, bloqueio SMB/RDP/WinRM e novo IAM/Cognito |
+| R03 | Sequestro ou corrupção de backups | 4 | 5 | 20 | 🔴 CRÍTICO | AWS Backup Vault Lock + S3 Object Lock (WORM) Cross-Account |
+| R04 | Reinfecção ou inconsistência na base | 3 | 5 | 15 | 🟠 ALTO | Reconstrução em Clean Room, hashes SHA-256 e reconciliação idempotente |
+| R05 | Exposição de dados sensíveis (LGPD) | 3 | 5 | 15 | 🟠 ALTO | Cadeia de custódia forense e protocolo ANPD (Res. CD nº 15/2024) |
+Hardening de Protocolos e Portas Monitoradas
+| Porta / Protocolo | Serviço | Ação no Plano de Contenção |
+|---|---|---|
+| TCP 445 | SMB (Server Message Block) | Bloqueio imediato nos firewalls internos para conter movimentação lateral do ransomware |
+| TCP/UDP 3389 | RDP (Remote Desktop Protocol) | Bloqueio entre VLANs e suspensão de VPNs sem MFA/FIDO2 |
+| TCP 5985 / 5986 | WinRM (Windows Remote Mgmt) | Bloqueio preventivo contra execução remota de scripts PowerShell |
+| TCP 80 / 443 | HTTP / HTTPS (TLS 1.3) | Inspeção ativa na borda via AWS WAF + CloudFront contra XSS, SQLi e tráfego C2 |
+| TCP/UDP 88, 389, 636 | Kerberos / LDAP / LDAPS | Isolamento do Active Directory local comprometido (sem confiança cruzada com AWS) |
+| TCP 1433, 3306, 5432 | SQL Server / MySQL / PostgreSQL | Microssegmentação estrita e migração controlada para Amazon DynamoDB |
+🎬 06. ROTEIRO DA DEMONSTRAÇÃO PRÁTICA (TIMELINE DO VÍDEO)
+ * [00:00 - 01:22] Operação Normal & Exploração XSS: Navegação no portal da Saúde Vida Diagnósticos e simulação de injeção de script malicioso no cabeçalho User-Agent, gerando botão falso de captura de credenciais.
+ * [01:23 - 01:55] Mitigação na Borda (AWS WAF): Ativação da Camada 1 (CloudFront + WAF), interceptando o payload malicioso e retornando HTTP 403 Forbidden.
+ * [01:56 - 02:36] Incidente Ransomware & Sala de Crise: Bloqueio dos servidores locais às 08h00 (HTTP 503 + nota de resgate de 15 BTC), acionamento do CSIRT fora de banda, isolamento de rede e contingência clínica.
+ * [02:37 - 03:18] Recuperação Imutável (Clean Room): Validação SHA-256 no cofre Cross-Account, restauração do DynamoDB/S3 (ponto 06h00) e retomada 100% funcional sem pagamento de resgate.
+⚖️ 07. CONFORMIDADE REGULATÓRIA & FRAMEWORKS
+ * LGPD (Lei nº 13.709/2018) & ANPD (Resolução CD nº 15/2024): Protocolo formal de avaliação de risco aos titulares de dados sensíveis de saúde, comunicação regulatória em até 3 dias úteis (quando aplicável) e retenção auditável de registros por no mínimo 5 anos.
+ * NIST SP 800-61 Rev. 3 & NIST IR 8374 Rev. 1: Estruturação completa de preparação, detecção, contenção, erradicação e recuperação contra ransomware.
+ * NIST SP 800-184, ISO 22301:2019 & ISO/IEC 27035-1:2023: Gestão de continuidade de negócios em saúde, critérios de aceite técnico-clínico e classificação de crise SEV-1.
+👨‍💻 08. EQUIPE & CRÉDITOS DO PROJETO
+Projeto desenvolvido como entrega final do Bootcamp de Cybersecurity — Turma Aceleração Cybersecurity promovido por SoulCode Academy, Johnson & Johnson e Hospital Israelita Albert Einstein (Tema 03: Resposta a Ransomware e Continuidade Operacional).
+| Integrante | Papel na Apresentação & Entrega |
+|---|---|
+| Larissa Cerqueira | Host, Abertura e Contextualização Institucional |
+| Isabelly Oliveira | Arquitetura Técnica e Conceitos de Defesa |
+| Rodrigo C. Feijó | Diagnóstico de Ativos e Matriz de Riscos |
+| José Matheus | Simulação Prática, Arquitetura AWS & Contingência |
+| Arthur Teixeira | Protocolos de Contenção, Forense e Mitigação |
+| Oliver Prado | Consolidação do Relatório Técnico e Métricas (RTO/RPO) |
+<p align="center">
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
+</p>
+<p align="center">
+<sub><b>AWS Hospital Resilience // Saúde Vida Diagnósticos — Cenário Educacional Fictício (2026)</b></sub>
+</p>
 
-Roteiro Cronológico do Vídeo (00:00 – 03:18)
-00:00 – 01:22 | Operação Normal e Vulnerabilidade XSS: Demonstração do portal AgendMed Pro sem proteção de borda sofrendo injeção de script via cabeçalho User-Agent, criando um botão falso de redirecionamento para phishing.
-01:23 – 01:55 | Mitigação na Borda com AWS WAF: Ativação do CloudFront + AWS WAF (CrossSiteScripting_HEADER), bloqueando instantaneamente o ataque com HTTP 403 Forbidden.
-01:56 – 02:36 | Simulação de Ransomware e Contenção: Exibição do Erro 503 e nota de resgate de 15 BTC às 08h00; acionamento da contingência manual para oncologia/urgência e isolamento de rede.
-02:37 – 03:18 | Recuperação via Cofre Imutável AWS: Validação SHA-256 no cofre Cross-Account (Vault Lock / Object Lock), restauração das filas prioritárias e retomada 100% segura com MFA habilitado.
-
-🔌 Portas de Rede Críticas e Mitigações
-Porta / Protocolo
-Serviço
-Risco no Cenário / Mitigação Aplicada
-TCP 445
-SMB
-Principal vetor de propagação lateral e criptografia remota; bloqueado entre VLANs na contenção.
-TCP/UDP 3389
-RDP
-Vetor inicial após phishing de credenciais; bloqueado internamente e protegido por MFA/FIDO2.
-TCP 5985 / 5986
-WinRM
-Execução remota de scripts PowerShell; bloqueado nos firewalls internos para conter movimento leste-oeste.
-TCP/UDP 88, 389, 636
-Kerberos / LDAP
-Alvos de Kerberoasting e abuso de AD (Tier 0); domínio antigo mantido isolado.
-TCP 1433, 3306, 5432
-SQL Server / MySQL / PG
-Bancos relacionais locais isolados na contenção; dados críticos migrados para DynamoDB gerenciado.
-TCP 80 / 443
-HTTP / HTTPS (TLS 1.3)
-Tráfego web filtrado na borda por CloudFront + AWS WAF + Shield contra XSS, SQLi e DDoS.
-
-
-⚖️ Conformidade Regulatória (LGPD & ANPD) e Normas
-LGPD (Lei nº 13.709/2018) & Resolução CD/ANPD nº 15/2024: Avaliação obrigatória de risco ou dano relevante aos titulares de dados sensíveis de saúde. Prazo regulamentar de 3 dias úteis para comunicação formal à ANPD e aos titulares (quando aplicável), com manutenção obrigatória do registro do incidente por no mínimo 5 anos.
-Frameworks e Normas Técnicas Aplicadas:
-NIST CSF 2.0 & NIST SP 800-61 Rev. 3: Gestão integrada de resposta a incidentes.
-NIST IR 8374 Rev. 1: Perfil comunitário de gerenciamento de risco de ransomware.
-NIST SP 800-184: Guia para recuperação de eventos cibernéticos e critérios de aceite.
-ISO 22301:2019 & ISO/IEC 27035-1:2023: Continuidade de negócios (PCN) e gestão de incidentes de segurança.
-CISA / MS-ISAC Ransomware Guide: Diretriz de não pagamento de resgate e isolamento imediato.
-
-👥 Equipe e Distribuição de Papéis
-Projeto desenvolvido pela equipe da Turma Aceleração Cybersecurity (SoulCode, Johnson & Johnson e Hospital Israelita Albert Einstein):
-Integrante
-Papel na Apresentação & Projeto
-Responsabilidade Principal
-Larissa Cerqueira
-Host e Contexto
-Abertura institucional, contextualização clínica da Saúde Vida Diagnósticos e impacto assistencial.
-Isabelly Oliveira
-Conceitos Técnicos
-Fundamentação da arquitetura AWS Serverless, Zero Trust, WAF e imutabilidade WORM.
-Rodrigo C. Feijó
-Diagnóstico e Riscos
-Inventário de ativos, matriz de riscos (PI), vetores de ataque e conformidade LGPD/ANPD.
-José Matheus
-Simulação e Contingência
-Demonstração prática do portal, fluxo de contingência manual (Grupo A/B) e reconciliação.
-Arthur Teixeira
-Contenção e Mitigação
-Protocolos de isolamento EDR, bloqueio de portas, preservação forense e cadeia de custódia.
-Oliver Prado
-Relatório e Métricas
-Consolidação técnica (ABNT), indicadores RTO/RPO, ondas de retomada e exercício de mesa.
-
-
-📂 Estrutura Sugerida do Repositório
-aws-hospital-resilience/
-├── README.md                                                  # Documentação principal do projeto
-├── docs/
-│   ├── Relatorio_Tecnico_Ransomware_ABNT.pdf                  # Relatório técnico completo (18 páginas)
-│   ├── Relatorio_Tecnico_Arquitetura_AWS_Hospital.pdf         # Documento técnico da arquitetura AWS (6 páginas)
-│   ├── Glossario_Tecnico_Expandido_Tema03.pdf                 # Glossário de siglas, portas e normas (11 páginas)
-│   ├── QRCode_Video_Demonstracao.pdf                          # QR Code pronto para impressão/apresentação
-│   └── images/                                                # Capturas de tela e diagramas
-│       ├── arquitetura-aws-hospital-resilience.png
-│       ├── 01-portal-normal.png
-│       ├── 02-bloqueio-waf-403.png
-│       └── 03-tela-ransomware-503.png
-└── presentation/
-    └── Bootcamp_Cybersecurity_Apresentacao.pdf                # Slides da apresentação final
-
-⚠️ Aviso Legal e Ético: Todos os nomes institucionais (Saúde Vida Diagnósticos, AgendMed Pro), dados de pacientes, identificadores de ataque e métricas apresentadas neste repositório pertencem a um cenário educacional fictício desenvolvido exclusivamente para fins acadêmicos no Bootcamp de Cybersecurity. Nenhum sistema real foi atacado ou comprometido.
