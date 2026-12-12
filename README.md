@@ -129,21 +129,7 @@ Projeto desenvolvido como entrega final do Bootcamp de Cybersecurity — Turma A
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 </p>
 
-> **`[SYSTEM TELEMETRY // SAÚDE VIDA DIAGNÓSTICOS - AGENDMED PRO]`**
-> Arquitetura de missão crítica **100% Serverless** projetada para contenção imediata de vetores de borda (**XSS / SQLi**) e recuperação imutável contra **Ransomware** com **RPO ≤ 2h**, **RTO ≤ 2h15** e **Custo de Resgate = R$ 0,00**.
-
----
-
-## ⚡ 01. ACESSO RÁPIDO AOS AMBIENTES & SIMULAÇÕES
-
-| Módulo / Artefato | Canal de Acesso | Descrição Operacional |
-| :--- | :--- | :--- |
-| 🎥 **Simulação Prática (Vídeo)** | [Assistir no YouTube Shorts](https://youtube.com/shorts/I_ovbd_9rY) | Fluxo completo: Ataque XSS → Bloqueio WAF (403) → Ransomware (503) → Recovery WORM |
-| 🌐 **Protótipo Interativo (Web)** | [Acessar Hospital Aurora](https://hospital-aurora-daboasaude.netlify.app/) | Simulador de transição de estados (`Normal` → `Sob Ataque` → `Restaurado`) |
-| 📊 **Deck Executivo (Slides)** | [Visualizar no Canva](https://canva.link/02r07eltvi0afa3) | Apresentação tática do Bootcamp Cybersecurity (SoulCode + J&J + Albert Einstein) |
-
----
-
+> 
 ## 🛰️ 02. TOPOLOGIA DA ARQUITETURA (AWS HOSPITAL RESILIENCE)
 
 ```text
