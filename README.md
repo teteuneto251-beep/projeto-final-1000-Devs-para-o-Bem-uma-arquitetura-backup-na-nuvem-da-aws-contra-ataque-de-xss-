@@ -170,4 +170,117 @@ Projeto desenvolvido como entrega final do Bootcamp de Cybersecurity — Turma A
 ║                                                                                    ║
 ╚═════════════════════════════════════════════════════════════════════════════════
 
+# Saúde Vida Diagnósticos
+### AWS Hospital Resilience – Sistema AgendMed Pro
+
+```mermaid
+flowchart LR
+    %% Estilos das Camadas
+    classDef cam1 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,stroke-dasharray: 5 5,color:#0d47a1
+    classDef cam2 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,stroke-dasharray: 5 5,color:#1b5e20
+    classDef cam3 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,stroke-dasharray: 5 5,color:#4a148c
+    classDef cam4 fill:#e0f7fa,stroke:#0097a7,stroke-width:2px,stroke-dasharray: 5 5,color:#006064
+    classDef cam5 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,stroke-dasharray: 5 5,color:#1b5e20
+    classDef cam6 fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,stroke-dasharray: 5 5,color:#4a148c
+    classDef regiao fill:#ffffff,stroke:#546e7a,stroke-width:2px,color:#263238
+    classDef externo fill:#eceff1,stroke:#455a64,stroke-width:1px,color:#263238
+
+    %% Atores Externos
+    Usuarios(["👥 Usuários"]):::externo
+    Hospital["🏥 Hospital Físico<br/>(Operação Interna)"]:::externo
+
+    %% Contêiner Principal AWS
+    subgraph AWS ["🚩 Região AWS (us-east-1) • Custo Otimizado"]
+        direction TB
+
+        subgraph FluxoPrincipal [" "]
+            direction LR
+
+            %% 1. Entrada
+            subgraph Camada1 ["1. Entrada"]
+                direction TB
+                R53["Route 53"]
+                CF["CloudFront"]
+                WAF["AWS WAF"]
+                Shield["AWS Shield"]
+            end
+
+            %% 2. Aplicação
+            subgraph Camada2 ["2. Aplicação"]
+                direction TB
+                Cognito["Amazon Cognito (MFA)"]
+                APIGW["API Gateway"]
+                Lambda["AWS Lambda"]
+                IAM["IAM Roles"]
+                VPC["🔒 VPC Privada"]
+
+                Cognito --> APIGW
+                APIGW --> Lambda
+                IAM --> Lambda
+            end
+
+            %% 3. Dados e IA
+            subgraph Camada3 ["3. Dados e IA"]
+                direction TB
+                S3["Amazon S3"]
+                Dynamo["DynamoDB"]
+                Textract["Textract"]
+                Bedrock["Bedrock"]
+
+                S3 <--> Textract
+                Textract --> Dynamo
+            end
+
+            %% 4. Segurança
+            subgraph Camada4 ["4. Segurança"]
+                direction TB
+                GD["GuardDuty"]
+                CW["CloudWatch"]
+                CT["CloudTrail"]
+                KMS["AWS KMS"]
+            end
+
+            %% 5. Backup
+            subgraph Camada5 ["5. Backup"]
+                direction TB
+                Backup["AWS Backup"]
+                Vault["Vault Lock"]
+                ObjLock["S3 Object Lock"]
+                Glacier["S3 Glacier"]
+                Cross["🔄 Cross-Account & Cross-Region"]
+
+                Backup --> Vault
+                Vault --> ObjLock
+                Vault --> Glacier
+                ObjLock --> Cross
+                Glacier --> Cross
+            end
+        end
+
+        %% 6. Recuperação de Desastres
+        subgraph Camada6 ["6. Recuperação de Desastres"]
+            direction LR
+            DR1["1. ⚠️ Detecção"] --> DR2["2. 🛑 Contenção"] --> DR3["3. 🛡️ Validação"] --> DR4["4. 🪣 Recuperação"] --> DR5["5. 🏥 Retomada"]
+        end
+    end
+
+    %% Conexões Principais
+    Usuarios --> Camada1
+    Hospital -->|"VPN / Direct Connect"| Camada1
+    Camada1 -.-> APIGW
+    Lambda --> S3
+    Lambda --> Textract
+    Lambda --> Bedrock
+    Camada3 --> Camada4
+    Camada4 --> Camada5
+    Camada5 --> Camada6
+
+    %% Aplicação dos Estilos
+    class AWS regiao
+    class Camada1 cam1
+    class Camada2 cam2
+    class Camada3 cam3
+    class Camada4 cam4
+    class Camada5 cam5
+    class Camada6 cam6
 
