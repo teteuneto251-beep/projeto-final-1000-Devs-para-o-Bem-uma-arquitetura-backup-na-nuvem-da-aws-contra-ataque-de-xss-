@@ -111,19 +111,3 @@ Projeto desenvolvido como entrega final do Bootcamp de Cybersecurity — Turma A
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 </p>
 <p align="center">
-<sub><b>AWS Hospital Resilience // Saúde Vida Diagnósticos — Cenário Educacional Fictício (2026)</b></sub>
-</p>
-<!-- BANNER FUTURISTA ANIMADO -->
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=26&duration=3000&pause=1000&color=00F0FF&center=true&vCenter=true&multiline=true&repeat=true&width=900&height=110&lines=AWS+HOSPITAL+RESILIENCE+%7C+CYBER+COMMAND;DEFESA+EM+PROFUNDIDADE+%26+RESPOSTA+A+RANSOMWARE" alt="Banner Futurista" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/STATUS-OPERACIONAL_%2F_BLINDADO-00FF88?style=for-the-badge&logo=statuspage&logoColor=black" />
-  <img src="https://img.shields.io/badge/CLOUD-AWS_SERVERLESS_(us--east--1)-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" />
-  <img src="https://img.shields.io/badge/SECURITY-ZERO_TRUST_%7C_WORM_LOCK-00F0FF?style=for-the-badge&logo=shield&logoColor=black" />
-  <img src="https://img.shields.io/badge/COMPLIANCE-LGPD_%7C_NIST_800--61_%7C_ISO_22301-8A2BE2?style=for-the-badge&logo=securityscorecard&logoColor=white" />
-</p>
-
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
