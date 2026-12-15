@@ -114,3 +114,121 @@ Projeto desenvolvido como entrega final do Bootcamp de Cybersecurity — Turma A
 
 Arquitetura da AWS 
 <img width="2752" height="1536" alt="1796668282251" src="https://github.com/user-attachments/assets/2e12c003-958c-4124-a960-aba7e7c89e58" />
+# ⚡ SAÚDE VIDA DIAGNÓSTICOS // AGENDMED PRO
+> **STATUS DO SISTEMA:** `ONLINE` | **REGIÃO:** `AWS us-east-1` | **ARQUITETURA:** `SERVERLESS & CYBER-RESILIENT`
+
+---
+
+## 🌌 Topologia da Arquitetura (AWS Hospital Resilience)
+
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#0d1117', 'edgeLabelBackground':'#0d1117', 'tertiaryColor': '#161b22'}}}%%
+flowchart LR
+    %% Estilos Futuristas Neon (Dark Mode GitHub)
+    classDef neonBlue fill:#071318,stroke:#00f0ff,stroke-width:2px,color:#00f0ff
+    classDef neonGreen fill:#071a12,stroke:#00ff88,stroke-width:2px,color:#00ff88
+    classDef neonPurple fill:#150a21,stroke:#b829ff,stroke-width:2px,color:#e0aaff
+    classDef neonCyan fill:#061a1e,stroke:#00e5ff,stroke-width:2px,color:#84ffff
+    classDef neonAmber fill:#1f1205,stroke:#ffaa00,stroke-width:2px,color:#ffd54f
+    classDef coreContainer fill:#0b0f19,stroke:#30363d,stroke-width:2px,color:#ffffff
+    classDef external fill:#161b22,stroke:#8b949e,stroke-width:1px,stroke-dasharray: 4 4,color:#c9d1d9
+
+    %% Atores Externos
+    Usuarios(["👤 USUÁRIOS"]):::external
+    Hospital["🏥 HOSPITAL FÍSICO<br/>(Operação Interna)"]:::external
+
+    %% Contêiner Principal AWS
+    subgraph AWS ["💠 REGIÃO AWS (us-east-1) • CUSTO OTIMIZADO"]
+        direction TB
+
+        subgraph Camadas [" "]
+            direction LR
+
+            %% 1. Entrada
+            subgraph C1 ["01 // ENTRADA"]
+                direction TB
+                R53["Route 53"]
+                CF["CloudFront"]
+                WAF["AWS WAF"]
+                Shield["AWS Shield"]
+            end
+
+            %% 2. Aplicação
+            subgraph C2 ["02 // APLICAÇÃO"]
+                direction TB
+                Cognito["Amazon Cognito (MFA)"]
+                APIGW["API Gateway"]
+                Lambda["AWS Lambda"]
+                IAM["IAM Roles"]
+                VPC["🔒 VPC Privada"]
+
+                Cognito --> APIGW
+                APIGW --> Lambda
+                IAM --> Lambda
+            end
+
+            %% 3. Dados e IA
+            subgraph C3 ["03 // DADOS E IA"]
+                direction TB
+                S3["Amazon S3"]
+                Dynamo["DynamoDB"]
+                Textract["Textract"]
+                Bedrock["Bedrock"]
+
+                S3 <--> Textract
+                Textract --> Dynamo
+            end
+
+            %% 4. Segurança
+            subgraph C4 ["04 // SEGURANÇA"]
+                direction TB
+                GD["GuardDuty"]
+                CW["CloudWatch"]
+                CT["CloudTrail"]
+                KMS["AWS KMS"]
+            end
+
+            %% 5. Backup
+            subgraph C5 ["05 // BACKUP"]
+                direction TB
+                Backup["AWS Backup"]
+                Vault["Vault Lock"]
+                ObjLock["S3 Object Lock"]
+                Glacier["S3 Glacier"]
+                Cross["🔄 Cross-Account & Cross-Region"]
+
+                Backup --> Vault
+                Vault --> ObjLock
+                Vault --> Glacier
+                ObjLock --> Cross
+                Glacier --> Cross
+            end
+        end
+
+        %% 6. Recuperação de Desastres
+        subgraph C6 ["06 // RECUPERAÇÃO DE DESASTRES (DR)"]
+            direction LR
+            DR1["[1] DETECÇÃO"] ==> DR2["[2] CONTENÇÃO"] ==> DR3["[3] VALIDAÇÃO"] ==> DR4["[4] RECUPERAÇÃO"] ==> DR5["[5] RETOMADA"]
+        end
+    end
+
+    %% Fluxo de Conexões
+    Usuarios ==> C1
+    Hospital ==>|"VPN / Direct Connect"| C1
+    C1 -.-> APIGW
+    Lambda ==> S3
+    Lambda ==> Textract
+    Lambda ==> Bedrock
+    C3 ==> C4
+    C4 ==> C5
+    C5 ==> C6
+
+    %% Aplicação de Classes Neon
+    class AWS coreContainer
+    class C1 neonBlue
+    class C2 neonGreen
+    class C3 neonPurple
+    class C4 neonCyan
+    class C5 neonGreen
+    class C6 neonAmber
+
