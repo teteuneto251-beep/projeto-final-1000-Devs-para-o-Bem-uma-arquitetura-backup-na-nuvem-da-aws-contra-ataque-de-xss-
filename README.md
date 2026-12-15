@@ -24,7 +24,7 @@
 
 | Módulo / Artefato | Canal de Acesso | Descrição Operacional |
 | :--- | :--- | :--- |
-| 🎥 **Simulação Prática (Vídeo)** | [Assistir no YouTube Shorts](https://youtube.com/shorts/I_ovbd_9rY) | Fluxo completo: Ataque XSS → Bloqueio WAF (403) → Ransomware (503) → Recovery WORM |
+| 🎥 **Simulação Prática (Vídeo)** | [Assistir no YouTube Shorts](https://youtube.com/shorts/dELNbuUxKFs?is=AGw_VeJyACkcgHSG | Fluxo completo: Ataque XSS → Bloqueio WAF (403) → Ransomware (503) → Recovery WORM |
 | 🌐 **Protótipo Interativo (Web)** | [Acessar Hospital Aurora](https://hospital-aurora-daboasaude.netlify.app/) | Simulador de transição de estados (`Normal` → `Sob Ataque` → `Restaurado`) |
 | 📊 **Deck Executivo (Slides)** | [Visualizar no Canva](https://canva.link/02r07eltvi0afa3) | Apresentação tática do Bootcamp Cybersecurity (SoulCode + J&J + Albert Einstein) |
 
@@ -111,3 +111,6 @@ Projeto desenvolvido como entrega final do Bootcamp de Cybersecurity — Turma A
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 </p>
 <p align="center">
+
+Arquitetura da AWS 
+<img width="2752" height="1536" alt="1796668282251" src="https://github.com/user-attachments/assets/2e12c003-958c-4124-a960-aba7e7c89e58" />
