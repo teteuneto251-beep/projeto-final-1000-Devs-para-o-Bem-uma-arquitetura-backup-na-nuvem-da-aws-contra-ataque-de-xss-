@@ -32,7 +32,9 @@
 
 
 📸 Evidências Visuais do Sistema
-> Nota: Salve as capturas de tela na pasta docs/images/ do repositório para renderização automática.
+> <img width="720" height="1541" alt="Screenshot_20261211-074152-898" src="https://github.com/user-attachments/assets/e777d591-040f-47f7-adfe-96dd5d5d84c1" />
+<img width="720" height="1553" alt="Screenshot_20261211-070043-845" src="https://github.com/user-attachments/assets/487ce8bb-0a03-4493-91ad-feccf115a8dd" />
+
 > 
 | Diagrama de Arquitetura AWS | Portal Operacional (Íntegro) | Cenário Ransomware (Erro 503) |
 |---|---|---|
